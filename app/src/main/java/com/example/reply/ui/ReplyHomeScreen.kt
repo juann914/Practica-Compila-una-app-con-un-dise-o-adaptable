@@ -93,13 +93,9 @@ fun ReplyHomeScreen(
         )
     )
     if (navigationType == ReplyNavigationType.PERMANENT_NAVIGATION_DRAWER) {
-        val navigationDrawerContentDescription = stringResource(R.string.navigation_drawer)
         PermanentNavigationDrawer(
             drawerContent = {
-                PermanentDrawerSheet(
-                    modifier = Modifier.width(dimensionResource(R.dimen.drawer_width)),
-                    drawerContainerColor = MaterialTheme.colorScheme.inverseOnSurface,
-                ) {
+                PermanentDrawerSheet(Modifier.width(dimensionResource(R.dimen.drawer_width))) {
                     NavigationDrawerContent(
                         selectedDestination = replyUiState.currentMailbox,
                         onTabPressed = onTabPressed,
@@ -111,8 +107,7 @@ fun ReplyHomeScreen(
                             .padding(dimensionResource(R.dimen.drawer_padding_content))
                     )
                 }
-            },
-            modifier = Modifier.testTag(navigationDrawerContentDescription)
+            }
         ) {
             ReplyAppContent(
                 navigationType = navigationType,
@@ -138,9 +133,9 @@ fun ReplyHomeScreen(
         } else {
             ReplyDetailsScreen(
                 replyUiState = replyUiState,
+                isFullScreen = true,
                 onBackPressed = onDetailScreenBackPressed,
-                modifier = modifier,
-                isFullScreen = true
+                modifier = modifier
             )
         }
     }
@@ -177,17 +172,16 @@ private fun ReplyAppContent(
                     ReplyListAndDetailContent(
                         replyUiState = replyUiState,
                         onEmailCardPressed = onEmailCardPressed,
-                        modifier = Modifier
-                            .statusBarsPadding()
-                            .weight(1f),
+                        modifier = Modifier.weight(1f)
                     )
                 } else {
                     ReplyListOnlyContent(
                         replyUiState = replyUiState,
                         onEmailCardPressed = onEmailCardPressed,
-                        modifier = Modifier
-                            .weight(1f)
-                            .padding(horizontal = dimensionResource(R.dimen.email_list_only_horizontal_padding))
+                        modifier = Modifier.weight(1f)
+                            .padding(
+                                horizontal = dimensionResource(R.dimen.email_list_only_horizontal_padding)
+                            )
                     )
                 }
                 AnimatedVisibility(

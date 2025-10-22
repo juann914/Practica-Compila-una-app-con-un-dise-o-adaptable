@@ -82,11 +82,9 @@ fun ReplyDetailsScreen(
                         replyUiState,
                         Modifier
                             .fillMaxWidth()
-                            .padding(
-                                bottom = dimensionResource(R.dimen.detail_topbar_padding_bottom),
-                                top = dimensionResource(R.dimen.topbar_padding_vertical)
-                            )
+                            .padding(bottom = dimensionResource(R.dimen.detail_topbar_padding_bottom))
                     )
+
                 }
                 ReplyEmailDetailsCard(
                     email = replyUiState.currentSelectedEmail,
@@ -95,7 +93,7 @@ fun ReplyDetailsScreen(
                     modifier = if (isFullScreen) {
                         Modifier.padding(horizontal = dimensionResource(R.dimen.detail_card_outer_padding_horizontal))
                     } else {
-                        Modifier
+                        Modifier.padding(end = dimensionResource(R.dimen.detail_card_outer_padding_horizontal))
                     }
                 )
             }
