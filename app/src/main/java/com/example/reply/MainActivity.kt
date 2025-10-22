@@ -83,9 +83,7 @@ fun ReplyAppCompactPreview() {
 fun ReplyAppMediumPreview() {
     ReplyTheme {
         Surface {
-            ReplyApp(
-                windowSize = WindowWidthSizeClass.Medium,
-            )
+            ReplyApp(windowSize = WindowWidthSizeClass.Medium)
         }
     }
 }
@@ -95,9 +93,7 @@ fun ReplyAppMediumPreview() {
 fun ReplyAppExpandedPreview() {
     ReplyTheme {
         Surface {
-            ReplyApp(
-                windowSize = WindowWidthSizeClass.Expanded,
-            )
+            ReplyApp(windowSize = WindowWidthSizeClass.Expanded)
         }
     }
 }

@@ -28,3 +28,4 @@ enum class ReplyNavigationType {
 enum class ReplyContentType {
     LIST_ONLY, LIST_AND_DETAIL
 }
+
